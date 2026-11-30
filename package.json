@@ -27,8 +27,8 @@
   "dependencies": {
     "@astrojs/ts-plugin": "1.11.0",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "7.4.12",
-    "sharp": "^0.35.5",
+    "astro": "7.4.13",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "tailwindcss-animated": "^2.1.0"
   },
@@ -37,14 +37,14 @@
     "@astrojs/compiler-rs": "0.5.3",
     "@inlang/paraglide-js": "3.2.2",
     "@playwright/test": "^1.65.1",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "husky": "^9.1.7",
-    "lint-staged": "^17.6.1",
-    "oxfmt": "0.79.0",
-    "oxlint": "1.94.0",
-    "oxlint-tsgolint": "7.0.2007",
+    "lint-staged": "^17.6.3",
+    "oxfmt": "0.80.0",
+    "oxlint": "1.95.0",
+    "oxlint-tsgolint": "7.0.2009",
     "typescript": "~6.0.3",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.2"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx,md,mdx,astro}": [
