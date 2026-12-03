@@ -83,8 +83,18 @@ const extractTextFromPdf = (file) => {
   }
 };
 
+// pdftotext keeps typographic ligatures (e.g. "ﬁ", "ﬂ") from the PDF fonts.
+const LIGATURES = {
+  "\uFB00": "ff",
+  "\uFB01": "fi",
+  "\uFB02": "fl",
+  "\uFB03": "ffi",
+  "\uFB04": "ffl",
+};
+
 export const toLines = (text) =>
   text
+    .replace(/[\uFB00-\uFB04]/gu, (ligature) => LIGATURES[ligature])
     .replace(/-\r?\n(?=[a-záéíóúüñ])/giu, "")
     .replace(/\r/g, "")
     .split("\n")
