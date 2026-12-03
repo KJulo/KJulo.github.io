@@ -15,8 +15,8 @@ export const RESUME_EXPERIENCES: Record<"en" | "es", ResumeExperience[]> = {
     {
       role: "Front-end Developer",
       company: "Happ",
-      dateStart: "Apr. 2025",
-      dateEnd: "Oct. 2026",
+      dateStart: "April 2025",
+      dateEnd: "October 2026",
       dateStartRaw: "2025-04",
       dateEndRaw: "2026-10",
       achievements: [
