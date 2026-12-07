@@ -3,8 +3,16 @@ interface Props {
   title: string;
   description: string;
   noIndex?: boolean;
+  image?: string;
+  imageAlt?: string;
 }
-const { title, description, noIndex = false } = Astro.props;
+const {
+  title,
+  description,
+  noIndex = false,
+  image = "/og-image.png",
+  imageAlt,
+} = Astro.props;
 
 import AsciiBackground from "@commons/AsciiBackground/AsciiBackground.astro";
 import Header from "@commons/Header/Header.astro";
@@ -33,6 +41,25 @@ const spanishPath = localizedPath === "/" ? "/es/" : `/es${localizedPath}/`;
 const canonicalPath = detectedLocale === "es" ? spanishPath : englishPath;
 const canonicalUrl = new URL(canonicalPath, siteOrigin);
 const profileImageUrl = new URL("/profile.webp", siteOrigin);
+const socialImageUrl = new URL(image, siteOrigin);
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Ignacio Silva",
+  jobTitle: message.experience_1_role(),
+  url: siteOrigin,
+  image: profileImageUrl.href,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Santiago",
+    addressCountry: "CL",
+  },
+  sameAs: [
+    "https://www.linkedin.com/in/ignaciosilvae/",
+    "https://github.com/KJulo",
+    "https://gitlab.com/isilva3",
+  ],
+};
 const robots = noIndex ? "noindex, nofollow" : "index, follow";
 ---
 
@@ -101,17 +128,44 @@ const robots = noIndex ? "noindex, nofollow" : "index, follow";
       </>
     )}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#e5e7eb" />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: light)"
+      content="#e5e7eb"
+    />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: dark)"
+      content="#0a0a0a"
+    />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:image" content={profileImageUrl} />
+    <meta property="og:image" content={socialImageUrl} />
+    {image === "/og-image.png" && (
+      <>
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+      </>
+    )}
+    <meta
+      property="og:image:alt"
+      content={imageAlt ?? message.og_image_alt()}
+    />
+    <meta property="og:site_name" content="Ignacio Silva" />
     <meta
       property="og:locale"
       content={detectedLocale === "es" ? "es_CL" : "en_US"}
     />
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImageUrl} />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(personSchema)}
+    />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
   </head>

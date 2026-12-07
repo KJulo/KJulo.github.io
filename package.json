@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "pnpm run generate:resume-experience && astro dev",
     "start": "pnpm run generate:resume-experience && astro dev",
+    "generate:og": "node scripts/generate-og-image.mjs",
     "generate:resume-experience": "node scripts/generate-resume-experience.mjs",
     "prebuild": "pnpm run generate:resume-experience",
     "pretypecheck": "pnpm run generate:resume-experience",
