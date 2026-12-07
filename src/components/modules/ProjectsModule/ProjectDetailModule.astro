@@ -1,6 +1,7 @@
 ---
 import type { Project } from "@data/projects";
 import ProjectVisual from "@modules/ProjectsModule/components/ProjectVisual.astro";
+import * as message from "@paraglide/messages";
 import { getLocale } from "@paraglide/runtime";
 import { localizePathname } from "@utils/language";
 
@@ -16,7 +17,7 @@ const { project } = Astro.props;
     href={localizePathname("/", getLocale())}
     class="inline-flex min-h-11 items-center rounded-md px-1.5 py-0.5 text-sm font-semibold text-zinc-700 underline decoration-zinc-400 underline-offset-4 transition-colors hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-800 dark:text-neutral-300 dark:decoration-neutral-600 dark:hover:text-white dark:focus-visible:outline-white"
   >
-    {project.backLabel}
+    {message.project_back()}
   </a>
 
   <article class="glass-card mt-7 overflow-hidden rounded-3xl border-2 border-zinc-300/70 dark:border-neutral-700/70">
@@ -26,7 +27,7 @@ const { project } = Astro.props;
           <span>{project.label}</span>
           {project.isNda && (
             <span class="rounded-full border border-zinc-300 px-2 py-0.5 text-xs font-medium text-zinc-600 dark:border-neutral-600 dark:text-neutral-300">
-              {project.ndaLabel}
+              {message.project_nda()}
             </span>
           )}
         </div>
@@ -39,14 +40,14 @@ const { project } = Astro.props;
         <p class="mt-6 max-w-xl text-lg leading-8 text-zinc-700 dark:text-neutral-200">
           {project.context}
         </p>
-        {project.websiteUrl && project.websiteLabel && (
+        {project.websiteUrl && (
           <a
             href={project.websiteUrl}
             target="_blank"
             rel="noreferrer"
             class="mt-6 inline-flex min-h-11 items-center rounded-xl border border-zinc-300 px-4 py-2 text-sm font-semibold text-zinc-800 transition-colors hover:border-zinc-500 hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900 dark:border-neutral-600 dark:text-neutral-100 dark:hover:border-neutral-400 dark:hover:bg-neutral-800 dark:focus-visible:outline-white"
           >
-            {project.websiteLabel}
+            {message.project_website()}
             <span class="ml-2" aria-hidden="true">
               ↗
             </span>
@@ -61,14 +62,14 @@ const { project } = Astro.props;
     <div class="grid border-t border-zinc-200 lg:grid-cols-[minmax(0,1.1fr)_minmax(20rem,0.9fr)] dark:border-neutral-700">
       <div class="p-6 sm:p-10">
         <h2 class="text-xl font-semibold text-zinc-950 dark:text-white">
-          {project.challengeLabel}
+          {message.project_challenge()}
         </h2>
         <p class="mt-3 max-w-2xl leading-7 text-zinc-700 dark:text-neutral-200">
           {project.challenge}
         </p>
 
         <h2 class="mt-9 text-xl font-semibold text-zinc-950 dark:text-white">
-          {project.approachLabel}
+          {message.project_approach()}
         </h2>
         <ol class="mt-4 space-y-4">
           {project.approach.map((step, index) => (
@@ -85,7 +86,7 @@ const { project } = Astro.props;
         <dl class="space-y-7">
           <div>
             <dt class="text-sm font-semibold text-zinc-950 dark:text-white">
-              {project.roleLabel}
+              {message.project_role()}
             </dt>
             <dd class="mt-2 leading-7 text-zinc-700 dark:text-neutral-200">
               {project.role}
@@ -93,7 +94,7 @@ const { project } = Astro.props;
           </div>
           <div>
             <dt class="text-sm font-semibold text-zinc-950 dark:text-white">
-              {project.technologiesLabel}
+              {message.project_technologies()}
             </dt>
             <dd class="mt-3 flex flex-wrap gap-2">
               {project.technologies.map((technology) => (
@@ -105,7 +106,7 @@ const { project } = Astro.props;
           </div>
           <div class="border-l-2 border-violet-500 pl-3">
             <dt class="text-sm font-semibold text-zinc-950 dark:text-white">
-              {project.resultLabel}
+              {message.project_result()}
             </dt>
             <dd class="mt-2 leading-7 text-zinc-700 dark:text-neutral-200">
               {project.result}
