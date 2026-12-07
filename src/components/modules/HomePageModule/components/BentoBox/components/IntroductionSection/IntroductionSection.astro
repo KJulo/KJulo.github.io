@@ -1,6 +1,9 @@
 ---
 import ProfilePictureHi from "@assets/images/profile/profile.webp";
+import CVIcon from "@icons/CV.svg?raw";
 import * as message from "@paraglide/messages";
+import { getLocale } from "@paraglide/runtime";
+import { getResumePdf } from "@utils/resume";
 import { Image } from "astro:assets";
 
 const { projectsHref = "#projects" } = Astro.props;
@@ -59,6 +62,18 @@ const { projectsHref = "#projects" } = Astro.props;
       class="inline-flex min-h-11 items-center justify-center rounded-xl border border-zinc-400 px-5 py-3 font-semibold text-zinc-800 transition-colors hover:border-zinc-600 hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900 dark:border-neutral-500 dark:text-zinc-100 dark:hover:border-neutral-300 dark:hover:bg-neutral-800 dark:focus-visible:outline-white"
     >
       {message.introduction_contact_action()}
+    </a>
+    <a
+      href={getResumePdf(getLocale())}
+      download
+      class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-3 py-3 font-semibold text-zinc-700 transition-colors hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900 dark:text-neutral-300 dark:hover:text-white dark:focus-visible:outline-white"
+    >
+      <span
+        class="size-4 shrink-0 [&>svg]:size-full [&>svg]:fill-current"
+        set:html={CVIcon}
+        aria-hidden="true"
+      />
+      {message.cv_download()}
     </a>
   </div>
 </div>

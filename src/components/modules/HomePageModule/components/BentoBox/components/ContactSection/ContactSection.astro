@@ -1,6 +1,10 @@
 ---
+import CVIcon from "@icons/CV.svg?raw";
+import GithubIcon from "@icons/Github.svg?raw";
 import LinkedInIcon from "@icons/LinkedIn.svg?raw";
 import * as message from "@paraglide/messages";
+import { getLocale } from "@paraglide/runtime";
+import { getResumePdf } from "@utils/resume";
 ---
 
 <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
@@ -16,7 +20,7 @@ import * as message from "@paraglide/messages";
     </p>
   </div>
   <div
-    class="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap lg:justify-end"
+    class="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:shrink-0"
     aria-label={message.contact_links_label()}
   >
     <a
@@ -50,6 +54,31 @@ import * as message from "@paraglide/messages";
         aria-hidden="true"
       />
       <span>LinkedIn</span>
+    </a>
+    <a
+      href="https://github.com/KJulo"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="group inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-zinc-300 bg-zinc-50/70 px-4 py-2.5 text-sm font-semibold text-zinc-700 transition-all hover:border-zinc-700 hover:bg-zinc-700 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-700 dark:border-neutral-700 dark:bg-neutral-900/50 dark:text-neutral-300 dark:hover:border-neutral-500 dark:hover:bg-neutral-700 dark:hover:text-white dark:focus-visible:outline-white"
+    >
+      <span
+        class="size-4 shrink-0 [&>svg]:size-full [&>svg]:fill-current"
+        set:html={GithubIcon}
+        aria-hidden="true"
+      />
+      <span>GitHub</span>
+    </a>
+    <a
+      href={getResumePdf(getLocale())}
+      download
+      class="group inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-zinc-300 bg-zinc-50/70 px-4 py-2.5 text-sm font-semibold text-zinc-700 transition-all hover:border-zinc-700 hover:bg-zinc-700 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-700 dark:border-neutral-700 dark:bg-neutral-900/50 dark:text-neutral-300 dark:hover:border-neutral-500 dark:hover:bg-neutral-700 dark:hover:text-white dark:focus-visible:outline-white"
+    >
+      <span
+        class="size-4 shrink-0 [&>svg]:size-full [&>svg]:fill-current"
+        set:html={CVIcon}
+        aria-hidden="true"
+      />
+      <span>{message.cv_download()}</span>
     </a>
   </div>
 </div>

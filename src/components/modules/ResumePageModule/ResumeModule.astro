@@ -1,20 +1,17 @@
 ---
 import Hyperlink from "@commons/Hyperlink/Hyperlink.astro";
 import Navbar from "@commons/Navbar/Navbar.astro";
-import { LANGUAGE_CODE } from "@constants/language";
 import type MessagesInterface from "@interfaces/MessagesInterface";
 import * as message from "@paraglide/messages";
 import { getLocale } from "@paraglide/runtime";
 import { localizePathname } from "@utils/language";
+import { getResumePdf } from "@utils/resume";
 
 import { getSections } from "./constants";
 
 const SECTIONS = getSections(message as unknown as MessagesInterface);
 const locale = getLocale();
-const resumePdf =
-  locale === LANGUAGE_CODE.SPANISH
-    ? "/documents/CV-Español.pdf"
-    : "/documents/CV-English.pdf";
+const resumePdf = getResumePdf(locale);
 ---
 
 <div class="mx-auto w-full max-w-5xl px-4 py-4 sm:px-6 lg:px-8">

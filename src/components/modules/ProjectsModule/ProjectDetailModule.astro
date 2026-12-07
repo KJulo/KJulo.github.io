@@ -1,5 +1,10 @@
 ---
-import type { Project } from "@data/projects";
+import {
+  getProject,
+  getProjectHref,
+  PROJECT_SLUGS,
+  type Project,
+} from "@data/projects";
 import ProjectVisual from "@modules/ProjectsModule/components/ProjectVisual.astro";
 import * as message from "@paraglide/messages";
 import { getLocale } from "@paraglide/runtime";
@@ -10,11 +15,17 @@ interface Props {
 }
 
 const { project } = Astro.props;
+const locale = getLocale() === "es" ? "es" : "en";
+const projectIndex = PROJECT_SLUGS.indexOf(project.slug);
+const previousSlug = PROJECT_SLUGS[projectIndex - 1];
+const nextSlug = PROJECT_SLUGS[projectIndex + 1];
+const previousProject = previousSlug && getProject(locale, previousSlug);
+const nextProject = nextSlug && getProject(locale, nextSlug);
 ---
 
 <section class="mx-auto w-full max-w-[1120px] px-4 py-6 sm:px-6 sm:py-10 lg:px-8 lg:py-14">
   <a
-    href={localizePathname("/", getLocale())}
+    href={`${localizePathname("/", locale)}#projects`}
     class="inline-flex min-h-11 items-center rounded-md px-1.5 py-0.5 text-sm font-semibold text-zinc-700 underline decoration-zinc-400 underline-offset-4 transition-colors hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-800 dark:text-neutral-300 dark:decoration-neutral-600 dark:hover:text-white dark:focus-visible:outline-white"
   >
     {message.project_back()}
@@ -115,5 +126,32 @@ const { project } = Astro.props;
         </dl>
       </aside>
     </div>
+    <nav
+      aria-label={message.project_navigation()}
+      class="grid gap-4 border-t border-zinc-200 p-6 sm:grid-cols-2 sm:p-10 dark:border-neutral-700"
+    >
+      {previousProject && (
+        <a
+          href={getProjectHref(previousProject.slug, locale)}
+          class="rounded-xl border border-zinc-300 p-4 text-zinc-800 transition-colors hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900 dark:border-neutral-600 dark:text-neutral-100 dark:hover:bg-neutral-800 dark:focus-visible:outline-white"
+        >
+          <span class="block text-sm text-zinc-500 dark:text-neutral-400">
+            ← {message.project_previous()}
+          </span>
+          <span class="mt-1 block font-semibold">{previousProject.title}</span>
+        </a>
+      )}
+      {nextProject && (
+        <a
+          href={getProjectHref(nextProject.slug, locale)}
+          class="rounded-xl border border-zinc-300 p-4 text-zinc-800 transition-colors hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900 sm:col-start-2 dark:border-neutral-600 dark:text-neutral-100 dark:hover:bg-neutral-800 dark:focus-visible:outline-white"
+        >
+          <span class="block text-sm text-zinc-500 dark:text-neutral-400">
+            {message.project_next()} →
+          </span>
+          <span class="mt-1 block font-semibold">{nextProject.title}</span>
+        </a>
+      )}
+    </nav>
   </article>
 </section>
