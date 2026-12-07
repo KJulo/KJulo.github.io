@@ -72,7 +72,6 @@
   "resume_language_en": "English",
   "resume_language_en_level": "C2 Proficient (EF SET, 74/100, 2024)",
   "resume_language_es_level": "Native",
-  "experience_action_aria_label": "See more about my experience",
   "experience_1_achievements_1": "Built the front end for 6 flows in a new B2B preventive-health SaaS product (approximately 20–25 views), owning requirements end to end and contributing to file and component architecture.",
   "experience_1_achievements_2": "Customized components to the company design system with Flowbite, Tailwind, and Figma; prepared the internationalization foundation for English, pending completion of product copy.",
   "experience_1_achievements_3": "Automated Cypress end-to-end tests for all application flows and applied lazy loading to the home and feature pages to improve initial load performance and stability.",

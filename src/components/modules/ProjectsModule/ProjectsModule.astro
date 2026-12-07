@@ -48,7 +48,7 @@ const projects = getProjects(locale);
         >
           <ProjectVisual project={project} compact />
           <div class="flex min-w-0 flex-col items-start text-left">
-            <div class="flex flex-wrap items-center gap-2 text-sm text-zinc-500 dark:text-neutral-400">
+            <div class="flex flex-wrap items-center gap-2 text-sm text-zinc-600 dark:text-neutral-400">
               <span>{project.label}</span>
               {project.isNda && (
                 <span class="rounded-full border border-zinc-300 px-2 py-0.5 text-xs font-medium text-zinc-600 dark:border-neutral-600 dark:text-neutral-300">
@@ -59,7 +59,7 @@ const projects = getProjects(locale);
             <h3 class="mt-2 text-xl font-semibold tracking-tight text-zinc-950 sm:text-2xl dark:text-white">
               {project.title}
             </h3>
-            <p class="mt-1 text-sm text-zinc-500 dark:text-neutral-400">
+            <p class="mt-1 text-sm text-zinc-600 dark:text-neutral-400">
               {project.organization}
             </p>
 
