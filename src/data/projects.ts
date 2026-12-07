@@ -21,24 +21,13 @@ export interface Project {
   title: string;
   organization: string;
   websiteUrl?: string;
-  websiteLabel?: string;
   context: string;
   role: string;
   technologies: string[];
   result: string;
   challenge: string;
   approach: string[];
-  backLabel: string;
-  detailLabel: string;
-  contextLabel: string;
-  roleLabel: string;
-  technologiesLabel: string;
-  resultLabel: string;
-  challengeLabel: string;
-  approachLabel: string;
-  ndaLabel: string;
   visualLabel: string;
-  visualNdaLabel: string;
 }
 
 const PROJECTS: Record<ProjectLocale, Project[]> = {
@@ -50,7 +39,6 @@ const PROJECTS: Record<ProjectLocale, Project[]> = {
       title: "Front-end development for a new product",
       organization: "Happ",
       websiteUrl: "https://happ.cl/",
-      websiteLabel: "Visit website",
       context:
         "Built the front end for 6 flows in a new B2B preventive-health SaaS product, spanning approximately 20–25 views.",
       role: "Front-end developer — end-to-end requirements ownership, implementation, and file and component architecture.",
@@ -65,17 +53,7 @@ const PROJECTS: Record<ProjectLocale, Project[]> = {
         "Automated Cypress end-to-end tests for all application flows and applied lazy loading to the home and feature pages.",
         "Prepared the internationalization foundation for English; enabling it remains pending completion of product copy.",
       ],
-      backLabel: "Back to portfolio",
-      detailLabel: "Read case study",
-      contextLabel: "Context",
-      roleLabel: "My role",
-      technologiesLabel: "Key technologies",
-      resultLabel: "Result",
-      challengeLabel: "The challenge",
-      approachLabel: "How I approached it",
-      ndaLabel: "Under NDA",
       visualLabel: "Screenshot of Happ's public homepage",
-      visualNdaLabel: "Interface preview unavailable under NDA",
     },
     {
       slug: "platform-evolution",
@@ -84,7 +62,6 @@ const PROJECTS: Record<ProjectLocale, Project[]> = {
       title: "Refactoring and new functionality for an existing application",
       organization: "icar",
       websiteUrl: "https://www.icar.cl/transferencia-vehicular",
-      websiteLabel: "Visit website",
       context:
         "A digital vehicle-transfer platform needed new functionality while its front end was refactored. The work covered 4 modular flows with configurable variants, spanning approximately 40–50 views.",
       role: "Front-end developer — primary front-end ownership, autonomous sprint delivery, incremental refactoring, and feature delivery.",
@@ -105,17 +82,7 @@ const PROJECTS: Record<ProjectLocale, Project[]> = {
         "Implemented and maintained 4 modular flows with configurable variants and components customized to the company design system.",
         "Refactored the application with a focus on readability, maintainability, initial load performance, and stability.",
       ],
-      backLabel: "Back to portfolio",
-      detailLabel: "Read case study",
-      contextLabel: "Context",
-      roleLabel: "My role",
-      technologiesLabel: "Key technologies",
-      resultLabel: "Result",
-      challengeLabel: "The challenge",
-      approachLabel: "How I approached it",
-      ndaLabel: "Under NDA",
       visualLabel: "Screenshot of the public vehicle-transfer page",
-      visualNdaLabel: "Interface preview unavailable under NDA",
     },
     {
       slug: "realtime-communication",
@@ -142,17 +109,7 @@ const PROJECTS: Record<ProjectLocale, Project[]> = {
         "Integrated OAuth login and contributed to the service connection behind the real-time chat.",
         "Demonstrated the application to clients and explained how it worked.",
       ],
-      backLabel: "Back to portfolio",
-      detailLabel: "Read case study",
-      contextLabel: "Context",
-      roleLabel: "My role",
-      technologiesLabel: "Key technologies",
-      resultLabel: "Result",
-      challengeLabel: "The challenge",
-      approachLabel: "How I approached it",
-      ndaLabel: "Under NDA",
       visualLabel: "Conceptual interface preview",
-      visualNdaLabel: "Interface preview unavailable under NDA",
     },
   ],
   es: [
@@ -163,7 +120,6 @@ const PROJECTS: Record<ProjectLocale, Project[]> = {
       title: "Desarrollo front-end para un producto nuevo",
       organization: "Happ",
       websiteUrl: "https://happ.cl/",
-      websiteLabel: "Visitar sitio web",
       context:
         "Construí el front-end de 6 flujos para un nuevo producto SaaS B2B de salud preventiva, con aproximadamente 20–25 vistas.",
       role: "Desarrollador Frontend — gestión de requisitos de punta a punta, implementación y arquitectura de archivos y componentes.",
@@ -178,17 +134,7 @@ const PROJECTS: Record<ProjectLocale, Project[]> = {
         "Automaticé pruebas end-to-end con Cypress para todos los flujos de la aplicación y apliqué lazy loading en la home y páginas.",
         "Preparé la base de internacionalización para inglés; su activación depende de completar los contenidos del producto.",
       ],
-      backLabel: "Volver al portfolio",
-      detailLabel: "Ver caso de estudio",
-      contextLabel: "Contexto",
-      roleLabel: "Mi rol",
-      technologiesLabel: "Tecnologías clave",
-      resultLabel: "Resultado",
-      challengeLabel: "El desafío",
-      approachLabel: "Cómo lo abordé",
-      ndaLabel: "Bajo NDA",
       visualLabel: "Captura de la página pública de Happ",
-      visualNdaLabel: "Vista de interfaz no disponible por NDA",
     },
     {
       slug: "platform-evolution",
@@ -198,7 +144,6 @@ const PROJECTS: Record<ProjectLocale, Project[]> = {
         "Refactorización y nuevas funcionalidades en una aplicación existente",
       organization: "icar",
       websiteUrl: "https://www.icar.cl/transferencia-vehicular",
-      websiteLabel: "Visitar sitio web",
       context:
         "Una plataforma digital de transferencias vehiculares necesitaba nuevas funcionalidades mientras se refactorizaba su front-end. El trabajo abarcó 4 flujos modulares con variantes activables y aproximadamente 40–50 vistas.",
       role: "Desarrollador Frontend — responsabilidad principal del front-end, entrega autónoma por sprint, refactorización incremental y funcionalidades.",
@@ -219,17 +164,7 @@ const PROJECTS: Record<ProjectLocale, Project[]> = {
         "Implementé y mantuve 4 flujos modulares con variantes activables y componentes personalizados conforme al sistema de diseño de la empresa.",
         "Refactoricé la aplicación con foco en legibilidad, mantenibilidad, carga inicial y estabilidad.",
       ],
-      backLabel: "Volver al portfolio",
-      detailLabel: "Ver caso de estudio",
-      contextLabel: "Contexto",
-      roleLabel: "Mi rol",
-      technologiesLabel: "Tecnologías clave",
-      resultLabel: "Resultado",
-      challengeLabel: "El desafío",
-      approachLabel: "Cómo lo abordé",
-      ndaLabel: "Bajo NDA",
       visualLabel: "Captura de la página pública de transferencia vehicular",
-      visualNdaLabel: "Vista de interfaz no disponible por NDA",
     },
     {
       slug: "realtime-communication",
@@ -258,17 +193,7 @@ const PROJECTS: Record<ProjectLocale, Project[]> = {
         "Integré el inicio de sesión con OAuth y contribuí al servicio de conexión del chat en tiempo real.",
         "Realicé demostraciones de la aplicación a clientes y expliqué su funcionamiento.",
       ],
-      backLabel: "Volver al portfolio",
-      detailLabel: "Ver caso de estudio",
-      contextLabel: "Contexto",
-      roleLabel: "Mi rol",
-      technologiesLabel: "Tecnologías clave",
-      resultLabel: "Resultado",
-      challengeLabel: "El desafío",
-      approachLabel: "Cómo lo abordé",
-      ndaLabel: "Bajo NDA",
       visualLabel: "Vista conceptual de la interfaz",
-      visualNdaLabel: "Vista de interfaz no disponible por NDA",
     },
   ],
 };

@@ -1,12 +1,42 @@
 ---
 import Layout from "@layouts/Layout.astro";
 import NotFoundModule from "@modules/NotFoundModule/NotFoundModule.astro";
+import * as message from "@paraglide/messages";
+
+const english = { locale: "en" } as const;
+const spanish = { locale: "es" } as const;
 ---
 
 <Layout
-  title="Página no encontrada | Ignacio Silva"
-  description="La página solicitada no existe."
+  title={`${message.notFound_title({}, english)} | Ignacio Silva`}
+  description={message.notFound_description({}, english)}
   noIndex
 >
   <NotFoundModule />
+  <div
+    id="not-found-translations"
+    hidden
+    data-title={`${message.notFound_title({}, spanish)} | Ignacio Silva`}
+    data-heading={message.notFound_title({}, spanish)}
+    data-description={message.notFound_description({}, spanish)}
+    data-back={message.notFound_back({}, spanish)}
+  ></div>
+  <script is:inline>
+    if (/^\/es(?:\/|$)/.test(location.pathname)) {
+      const translations = document.getElementById("not-found-translations");
+      const page = document.getElementById("not-found");
+      if (translations && page) {
+        const { title, heading, description, back } = translations.dataset;
+        document.title = title;
+        document.documentElement.lang = "es";
+        page.querySelector("h1").textContent = heading;
+        page.querySelector("p").textContent = description;
+        const link = page.querySelector("a");
+        link.href = "/es/";
+        link.querySelector("span").textContent = back;
+        document.querySelector('meta[name="description"]').content =
+          description;
+      }
+    }
+  </script>
 </Layout>

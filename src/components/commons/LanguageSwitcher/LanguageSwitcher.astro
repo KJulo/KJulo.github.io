@@ -33,7 +33,9 @@ const spanishPath = switchLanguage(currentPath, "es");
   <a
     href={englishPath}
     data-testid="lang-switch-en"
-    aria-label={message.lang_en()}
+    title={message.lang_en()}
+    hreflang="en"
+    lang="en"
     aria-current={isEnglishSelected ? "page" : undefined}
     tabindex={isEnglishSelected ? -1 : undefined}
     class:list={[
@@ -48,7 +50,9 @@ const spanishPath = switchLanguage(currentPath, "es");
   <a
     href={spanishPath}
     data-testid="lang-switch-es"
-    aria-label={message.lang_es()}
+    title={message.lang_es()}
+    hreflang="es"
+    lang="es"
     aria-current={isSpanishSelected ? "page" : undefined}
     tabindex={isSpanishSelected ? -1 : undefined}
     class:list={[

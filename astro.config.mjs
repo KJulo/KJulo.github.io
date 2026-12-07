@@ -1,3 +1,4 @@
+import sitemap from "@astrojs/sitemap";
 import { paraglideVitePlugin as paraglide } from "@inlang/paraglide-js";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
@@ -13,6 +14,12 @@ export default defineConfig({
       }),
     ],
   },
+  integrations: [
+    sitemap({
+      i18n: { defaultLocale: "en", locales: { en: "en", es: "es" } },
+      filter: (page) => !/\/404\/?$/.test(new URL(page).pathname),
+    }),
+  ],
   prefetch: true,
   build: {
     inlineStylesheets: "auto",

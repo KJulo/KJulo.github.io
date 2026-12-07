@@ -1,6 +1,6 @@
 ---
 import type { NavbarInterface } from "@interfaces/NavbarInterface";
-import { getLocale } from "@paraglide/runtime";
+import * as message from "@paraglide/messages";
 
 interface Props {
   elements: NavbarInterface[];
@@ -8,16 +8,11 @@ interface Props {
 }
 
 const { elements, ariaLabel } = Astro.props;
-const locale = getLocale();
-const defaultAriaLabel =
-  locale === "es"
-    ? "Navegación de secciones del currículum"
-    : "Resume sections navigation";
 ---
 
 <nav
   class="flex w-full justify-center"
-  aria-label={ariaLabel ?? defaultAriaLabel}
+  aria-label={ariaLabel ?? message.resume_navigation_label()}
 >
   <div
     id="resume-navbar-container"

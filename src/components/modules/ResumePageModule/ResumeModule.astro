@@ -1,20 +1,17 @@
 ---
 import Hyperlink from "@commons/Hyperlink/Hyperlink.astro";
 import Navbar from "@commons/Navbar/Navbar.astro";
-import { LANGUAGE_CODE } from "@constants/language";
 import type MessagesInterface from "@interfaces/MessagesInterface";
 import * as message from "@paraglide/messages";
 import { getLocale } from "@paraglide/runtime";
 import { localizePathname } from "@utils/language";
+import { getResumePdf } from "@utils/resume";
 
 import { getSections } from "./constants";
 
 const SECTIONS = getSections(message as unknown as MessagesInterface);
 const locale = getLocale();
-const resumePdf =
-  locale === LANGUAGE_CODE.SPANISH
-    ? "/documents/CV-Español.pdf"
-    : "/documents/CV-English.pdf";
+const resumePdf = getResumePdf(locale);
 ---
 
 <div class="mx-auto w-full max-w-5xl px-4 py-4 sm:px-6 lg:px-8">
@@ -27,7 +24,6 @@ const resumePdf =
         href={localizePathname("/", locale)}
         target="_self"
         class="inline-flex items-center gap-1.5 rounded-full border border-zinc-300 bg-white/80 px-3.5 py-1.5 text-sm font-medium text-zinc-700 shadow-xs backdrop-blur-xs transition hover:bg-zinc-100 hover:text-zinc-900 dark:border-neutral-700 dark:bg-neutral-900/80 dark:text-zinc-300 dark:hover:bg-neutral-800 dark:hover:text-white"
-        ariaLabel={message.notFound_back()}
       >
         ← {message.notFound_back()}
       </Hyperlink>

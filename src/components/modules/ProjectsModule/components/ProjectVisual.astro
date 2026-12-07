@@ -2,6 +2,7 @@
 import HappBanner from "@assets/images/projects/happ-app-banner.png";
 import IcarTransferHero from "@assets/images/projects/icar-transfer-hero.jpg";
 import type { Project } from "@data/projects";
+import * as message from "@paraglide/messages";
 import { Image } from "astro:assets";
 
 interface Props {
@@ -27,7 +28,9 @@ const loading = compact ? "lazy" : "eager";
     compact ? "aspect-[16/10]" : "aspect-[16/9]",
   ]}
   role="img"
-  aria-label={project.isNda ? project.visualNdaLabel : project.visualLabel}
+  aria-label={
+    project.isNda ? message.project_visual_nda() : project.visualLabel
+  }
 >
   <div
     class="flex items-center gap-1.5 border-b border-zinc-300 pb-2 dark:border-neutral-700"
@@ -55,7 +58,7 @@ const loading = compact ? "lazy" : "eager";
         />
       </svg>
       <span class="max-w-44 text-sm font-medium text-zinc-600 dark:text-neutral-300">
-        {project.visualNdaLabel}
+        {message.project_visual_nda()}
       </span>
     </div>
   ) : project.visual === "happ-site" ? (

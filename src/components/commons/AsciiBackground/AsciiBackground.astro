@@ -19,6 +19,9 @@
   const FONT_SIZE = 13;
   const FONT = `${FONT_SIZE}px ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace`;
   const FPS = 30;
+  const LOW_POWER_FPS = 15;
+  const LOW_POWER_THRESHOLD = 4;
+  const SCROLL_IDLE_DELAY = 150; // ms after scrolling before drawing resumes
   const MAX_DPR = 2;
   const RADIUS = 170; // px, reach of the pointer highlight
   const RIPPLE_SPEED = 520; // px per second
@@ -34,6 +37,13 @@
   type Ripple = { x: number; y: number; t0: number };
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const coarsePointer = window.matchMedia("(pointer: coarse), (hover: none)");
+  const deviceMemory = (navigator as Navigator & { deviceMemory?: number })
+    .deviceMemory;
+  const lowPowerDevice =
+    (navigator.hardwareConcurrency !== undefined &&
+      navigator.hardwareConcurrency <= LOW_POWER_THRESHOLD) ||
+    (deviceMemory !== undefined && deviceMemory <= LOW_POWER_THRESHOLD);
 
   let canvas: HTMLCanvasElement | null = null;
   let ctx: CanvasRenderingContext2D | null = null;
@@ -62,6 +72,8 @@
 
   let raf = 0;
   let lastFrame = 0;
+  let scrolling = false;
+  let scrollTimer = 0;
 
   const isDark = () => document.documentElement.classList.contains("dark");
 
@@ -211,7 +223,8 @@
 
   function frame(now: number) {
     raf = requestAnimationFrame(frame);
-    if (now - lastFrame < 1000 / FPS) return;
+    const fps = coarsePointer.matches || lowPowerDevice ? LOW_POWER_FPS : FPS;
+    if (scrolling || now - lastFrame < 1000 / fps) return;
     lastFrame = now;
     const t = now / 1000;
 
@@ -289,6 +302,18 @@
 
   document.addEventListener("visibilitychange", start);
   reducedMotion.addEventListener("change", start);
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      scrolling = true;
+      clearTimeout(scrollTimer);
+      scrollTimer = window.setTimeout(() => {
+        scrolling = false;
+      }, SCROLL_IDLE_DELAY);
+    },
+    { passive: true },
+  );
 
   let resizeFrame = 0;
   window.addEventListener("resize", () => {
