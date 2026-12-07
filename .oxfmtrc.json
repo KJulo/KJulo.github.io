@@ -18,6 +18,7 @@
     "pnpm-lock.yaml",
     "skills-lock.json",
     "report.html",
-    "lh-baseline*.json"
+    "lh-baseline*.json",
+    "public/google*.html"
   ]
 }
