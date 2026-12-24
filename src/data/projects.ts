@@ -41,7 +41,7 @@ const PROJECTS: Record<ProjectLocale, Project[]> = {
       websiteUrl: "https://happ.cl/",
       context:
         "Built the front end for 6 flows in a new B2B preventive-health SaaS product, spanning approximately 20–25 views.",
-      role: "Front-end developer — end-to-end requirements ownership, implementation, and file and component architecture.",
+      role: "Frontend Developer — end-to-end requirements ownership, implementation, and file and component architecture.",
       technologies: ["React", "TypeScript", "Tailwind CSS", "Flowbite", "i18n"],
       result:
         "Delivered a testable product foundation with customized design-system components, automated end-to-end coverage, lazy loading, and an English internationalization foundation pending product copy.",
@@ -64,7 +64,7 @@ const PROJECTS: Record<ProjectLocale, Project[]> = {
       websiteUrl: "https://www.icar.cl/transferencia-vehicular",
       context:
         "A digital vehicle-transfer platform needed new functionality while its front end was refactored. The work covered 4 modular flows with configurable variants, spanning approximately 40–50 views.",
-      role: "Front-end developer — primary front-end ownership, autonomous sprint delivery, incremental refactoring, and feature delivery.",
+      role: "Frontend Developer — primary front-end ownership, autonomous sprint delivery, incremental refactoring, and feature delivery.",
       technologies: [
         "Next.js",
         "GraphQL",
@@ -91,7 +91,7 @@ const PROJECTS: Record<ProjectLocale, Project[]> = {
       title: "Real-time chat for messages and files",
       organization: "Jumpitt",
       context: "The application included real-time messaging and file sharing.",
-      role: "Front-end developer — real-time experience, authentication, and client demos.",
+      role: "Frontend Developer — real-time experience, authentication, and client demos.",
       technologies: [
         "React",
         "WebSockets",

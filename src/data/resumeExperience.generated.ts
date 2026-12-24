@@ -6,14 +6,24 @@ export type ResumeExperience = {
   dateStart: string;
   dateEnd: string;
   dateStartRaw: string;
-  dateEndRaw: string;
+  dateEndRaw?: string;
   achievements: string[];
 };
 
 export const RESUME_EXPERIENCES: Record<"en" | "es", ResumeExperience[]> = {
   en: [
     {
-      role: "Front-end Developer",
+      role: "Senior Frontend Developer",
+      company: "Acid Labs (client: Cencosud)",
+      dateStart: "December 2026",
+      dateEnd: "Present",
+      dateStartRaw: "2026-12",
+      achievements: [
+        "Developing the front end of a platform for CencoMedia, Cencosud’s retail media unit.",
+      ],
+    },
+    {
+      role: "Frontend Developer",
       company: "Happ",
       dateStart: "April 2025",
       dateEnd: "October 2026",
@@ -26,7 +36,7 @@ export const RESUME_EXPERIENCES: Record<"en" | "es", ResumeExperience[]> = {
       ],
     },
     {
-      role: "Front-end Developer",
+      role: "Frontend Developer",
       company: "icar",
       dateStart: "April 2023",
       dateEnd: "April 2025",
@@ -39,7 +49,7 @@ export const RESUME_EXPERIENCES: Record<"en" | "es", ResumeExperience[]> = {
       ],
     },
     {
-      role: "Front-end Developer",
+      role: "Frontend Developer",
       company: "Jumpitt",
       dateStart: "March 2022",
       dateEnd: "April 2023",
@@ -51,7 +61,7 @@ export const RESUME_EXPERIENCES: Record<"en" | "es", ResumeExperience[]> = {
       ],
     },
     {
-      role: "Full-stack Developer Intern",
+      role: "Full Stack Developer Intern",
       company: "Jumpitt",
       dateStart: "December 2021",
       dateEnd: "February 2022",
@@ -65,7 +75,17 @@ export const RESUME_EXPERIENCES: Record<"en" | "es", ResumeExperience[]> = {
   ],
   es: [
     {
-      role: "Desarrollador Front-end",
+      role: "Desarrollador Frontend Senior",
+      company: "Acid Labs (cliente: Cencosud)",
+      dateStart: "Diciembre de 2026",
+      dateEnd: "Actualidad",
+      dateStartRaw: "2026-12",
+      achievements: [
+        "Desarrollo el front-end de una plataforma de CencoMedia, la unidad de retail media de Cencosud.",
+      ],
+    },
+    {
+      role: "Desarrollador Frontend",
       company: "Happ",
       dateStart: "Abril de 2025",
       dateEnd: "Octubre de 2026",
@@ -78,7 +98,7 @@ export const RESUME_EXPERIENCES: Record<"en" | "es", ResumeExperience[]> = {
       ],
     },
     {
-      role: "Desarrollador Front-end",
+      role: "Desarrollador Frontend",
       company: "icar",
       dateStart: "Abril de 2023",
       dateEnd: "Abril de 2025",
@@ -91,7 +111,7 @@ export const RESUME_EXPERIENCES: Record<"en" | "es", ResumeExperience[]> = {
       ],
     },
     {
-      role: "Desarrollador Front-end",
+      role: "Desarrollador Frontend",
       company: "Jumpitt",
       dateStart: "Marzo de 2022",
       dateEnd: "Abril de 2023",
@@ -103,7 +123,7 @@ export const RESUME_EXPERIENCES: Record<"en" | "es", ResumeExperience[]> = {
       ],
     },
     {
-      role: "Práctica de Desarrollo Full Stack",
+      role: "Desarrollador Full Stack en práctica",
       company: "Jumpitt",
       dateStart: "Diciembre de 2021",
       dateEnd: "Febrero de 2022",
