@@ -15,6 +15,7 @@ const RESUME_CONFIGURATIONS = {
     experienceHeading: "Professional experience",
     endHeading: "Education",
     technologiesHeading: "Technologies:",
+    presentLabel: "Present",
     months: {
       jan: "01",
       january: "01",
@@ -49,6 +50,7 @@ const RESUME_CONFIGURATIONS = {
     experienceHeading: "Experiencia profesional",
     endHeading: "Educación",
     technologiesHeading: "Tecnologías:",
+    presentLabel: "Actualidad",
     months: {
       enero: "01",
       febrero: "02",
@@ -68,7 +70,7 @@ const RESUME_CONFIGURATIONS = {
   },
 };
 
-const EXPECTED_EXPERIENCE_COUNT = 4;
+const EXPECTED_EXPERIENCE_COUNT = 5;
 
 const extractTextFromPdf = (file) => {
   const filePath = resolve(ROOT_DIRECTORY, file);
@@ -129,7 +131,7 @@ export const parseExperiences = (text, configuration) => {
   }
 
   const dateRangePattern = new RegExp(
-    `^(?<company>.+?)\\s+(?<dateStart>${configuration.datePattern})\\s+–\\s+(?<dateEnd>${configuration.datePattern})$`,
+    `^(?<company>.+?)\\s+(?<dateStart>${configuration.datePattern})\\s+–\\s+(?<dateEnd>${configuration.datePattern}|${configuration.presentLabel})$`,
     "u",
   );
   const experiences = [];
@@ -203,7 +205,13 @@ export const parseExperiences = (text, configuration) => {
         headingMatch.groups.dateStart,
         configuration.months,
       ),
-      dateEndRaw: toIsoMonth(headingMatch.groups.dateEnd, configuration.months),
+      // A current job has no end month, so it is left out of the output.
+      ...(headingMatch.groups.dateEnd !== configuration.presentLabel && {
+        dateEndRaw: toIsoMonth(
+          headingMatch.groups.dateEnd,
+          configuration.months,
+        ),
+      }),
       achievements,
     });
   }
@@ -253,7 +261,7 @@ const generateResumeExperience = () => {
       parseExperiences(extractTextFromPdf(configuration.file), configuration),
     ]),
   );
-  const output = `// This file is generated from the PDFs in public/documents. Do not edit it manually.\n\nexport type ResumeExperience = {\n  role: string;\n  company: string;\n  dateStart: string;\n  dateEnd: string;\n  dateStartRaw: string;\n  dateEndRaw: string;\n  achievements: string[];\n};\n\nexport const RESUME_EXPERIENCES: Record<"en" | "es", ResumeExperience[]> = ${toTypeScript(resumeExperiences)};\n`;
+  const output = `// This file is generated from the PDFs in public/documents. Do not edit it manually.\n\nexport type ResumeExperience = {\n  role: string;\n  company: string;\n  dateStart: string;\n  dateEnd: string;\n  dateStartRaw: string;\n  dateEndRaw?: string;\n  achievements: string[];\n};\n\nexport const RESUME_EXPERIENCES: Record<"en" | "es", ResumeExperience[]> = ${toTypeScript(resumeExperiences)};\n`;
 
   mkdirSync(dirname(OUTPUT_PATH), { recursive: true });
   writeFileSync(OUTPUT_PATH, output);

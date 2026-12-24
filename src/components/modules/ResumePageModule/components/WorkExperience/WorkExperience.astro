@@ -39,7 +39,13 @@ if (EXPERIENCES.length !== TECHNOLOGIES.length) {
                 {experience.dateStart}
               </time>
               <span class="mx-2">&ndash;</span>
-              <time datetime={experience.dateEndRaw}>{experience.dateEnd}</time>
+              {experience.dateEndRaw ? (
+                <time datetime={experience.dateEndRaw}>
+                  {experience.dateEnd}
+                </time>
+              ) : (
+                <span>{experience.dateEnd}</span>
+              )}
             </p>
           </div>
         </div>
@@ -48,36 +54,40 @@ if (EXPERIENCES.length !== TECHNOLOGIES.length) {
             <li class="text-slate-600 dark:text-slate-300">{achievement}</li>
           ))}
         </ul>
-        <h3 class="text-xl">{message.technologies()}:</h3>
-        <ul class="group/list flex flex-row flex-wrap gap-4">
-          {TECHNOLOGIES[index].map((technology) => (
-            <li class="group/items my-2.5 flex h-16 items-center justify-center self-center rounded-2xl bg-neutral-300/25 text-center align-middle transition-all hover:-translate-y-1 motion-reduce:hover:translate-none dark:bg-neutral-800/25">
-              <a
-                href={technology.url}
-                class:list={[
-                  "group/items z-20 m-auto flex h-full w-full flex-row items-center justify-center rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-800 dark:focus-visible:outline-white",
-                ]}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${technology.title}`}
-              >
-                <Tooltip text={technology.title}>
-                  <div
+        {TECHNOLOGIES[index].length > 0 && (
+          <>
+            <h3 class="text-xl">{message.technologies()}:</h3>
+            <ul class="group/list flex flex-row flex-wrap gap-4">
+              {TECHNOLOGIES[index].map((technology) => (
+                <li class="group/items my-2.5 flex h-16 items-center justify-center self-center rounded-2xl bg-neutral-300/25 text-center align-middle transition-all hover:-translate-y-1 motion-reduce:hover:translate-none dark:bg-neutral-800/25">
+                  <a
+                    href={technology.url}
                     class:list={[
-                      "inline-block h-16 w-16 cursor-pointer content-center place-self-center rounded-2xl bg-neutral-300/25 text-start align-middle dark:bg-neutral-800/25",
-                      technology.className,
+                      "group/items z-20 m-auto flex h-full w-full flex-row items-center justify-center rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-800 dark:focus-visible:outline-white",
                     ]}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${technology.title}`}
                   >
-                    <span
-                      class="flex justify-center"
-                      set:html={technology.icon}
-                    />
-                  </div>
-                </Tooltip>
-              </a>
-            </li>
-          ))}
-        </ul>
+                    <Tooltip text={technology.title}>
+                      <div
+                        class:list={[
+                          "inline-block h-16 w-16 cursor-pointer content-center place-self-center rounded-2xl bg-neutral-300/25 text-start align-middle dark:bg-neutral-800/25",
+                          technology.className,
+                        ]}
+                      >
+                        <span
+                          class="flex justify-center"
+                          set:html={technology.icon}
+                        />
+                      </div>
+                    </Tooltip>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
       </div>
     ))}
   </div>

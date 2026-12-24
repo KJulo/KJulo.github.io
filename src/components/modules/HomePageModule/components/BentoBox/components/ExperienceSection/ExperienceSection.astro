@@ -32,7 +32,13 @@ const EXPERIENCES = createExperienceList(
             {experience.DATE_START}
           </time>
           <span class="mx-2">&ndash;</span>
-          <time datetime={experience.DATE_END_RAW}>{experience.DATE_END}</time>
+          {experience.DATE_END_RAW ? (
+            <time datetime={experience.DATE_END_RAW}>
+              {experience.DATE_END}
+            </time>
+          ) : (
+            <span>{experience.DATE_END}</span>
+          )}
         </div>
       </li>
     ))}

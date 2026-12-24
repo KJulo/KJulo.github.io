@@ -20,6 +20,7 @@ import {
 import { AMAZON_WEB_SERVICES_EC2, VERCEL } from "@constants/othersStack";
 
 export const TECHNOLOGIES = [
+  [], // Acid Labs: the CV does not list its stack yet.
   [
     REACT,
     TYPESCRIPT,
